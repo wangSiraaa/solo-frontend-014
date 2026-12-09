@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>编排台 · 无障碍步行路线</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">城市无障碍导览 · 编排台</span>
+  <a href="index.html">查看路线页</a>
+</header>
+<div class="skip-links"><a class="skip-link" href="#import-panel">跳到导入</a></div>
+<main class="editor-layout">
+  <section class="panel import-panel" id="import-panel" aria-labelledby="import-heading">
+    <h2 id="import-heading">导入两份稿件</h2>
+    <form id="import-form">
+      <fieldset>
+        <legend>甲社区稿件</legend>
+        <label for="doc-a">粘贴富文本或选择文件</label>
+        <textarea id="doc-a" name="doc-a" spellcheck="false" aria-describedby="limit-note"></textarea>
+        <label class="file">从文件读取 <input type="file" id="file-a" accept=".html,.htm,.txt"></label>
+      </fieldset>
+      <fieldset>
+        <legend>乙社区稿件</legend>
+        <label for="doc-b">粘贴富文本或选择文件</label>
+        <textarea id="doc-b" name="doc-b" spellcheck="false" aria-describedby="limit-note"></textarea>
+        <label class="file">从文件读取 <input type="file" id="file-b" accept=".html,.htm,.txt"></label>
+      </fieldset>
+      <p id="limit-note" class="order-meta">稿件文字上限 256 KiB（按解压后文字计）。</p>
+      <div class="buttons">
+        <button type="submit" id="import-button">导入并生成路线</button>
+        <button type="button" id="demo-button" class="secondary">载入两份示例稿</button>
+      </div>
+      <p id="import-notice" class="notice" role="status" hidden></p>
+    </form>
+  </section>
+
+  <section class="panel order-panel" aria-labelledby="order-heading">
+    <h2 id="order-heading">站点顺序</h2>
+    <p class="order-meta" id="order-summary">尚未导入站点。</p>
+    <ul class="order-list" id="order-list" aria-label="站点顺序列表"></ul>
+    <div class="buttons" style="margin-top:1rem">
+      <button type="button" id="publish-button" disabled>发布路线</button>
+      <button type="button" id="handout-button" class="secondary" disabled>导出讲义</button>
+    </div>
+    <p id="publish-notice" class="notice" role="status" hidden></p>
+    <h2 style="margin-top:1.25rem">已导出讲义快照</h2>
+    <p class="order-meta">每份快照按导出当时的站序保存，重新打开不会随之后的调序改变。</p>
+    <ul class="handout-list" id="handout-list"></ul>
+    <p id="storage-note" class="order-meta"></p>
+  </section>
+
+  <section class="panel preview-panel" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">预览（与讲义同源）</h2>
+    <p id="preview-notice" class="notice" role="status" hidden></p>
+    <div id="preview" class="route-paper" tabindex="-1"></div>
+  </section>
+</main>
+<script src="js/sanitize.js"></script>
+<script src="js/core.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
